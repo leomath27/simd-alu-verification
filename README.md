@@ -14,6 +14,8 @@ per-lane overflow/saturation flags, stall + synchronous reset) using a self-chec
 **SVA suite (~30 properties, ~330 generated assertion instances)**, hand-built **functional coverage**, and a
 **mutation-testing harness**. Runs on open-source Verilator (no commercial simulator needed).
 
+`make check` (`scripts/check_results.py`) is a gate for the committed results: it fails unless every seed passes at 100% functional coverage and the corner-biased run catches every mutant. Its self-tests live in `tests_py/`.
+
 ## Results (clean RTL)
 | Metric | Result |
 |---|---|

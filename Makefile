@@ -6,7 +6,7 @@ VFLAGS = --binary --timing --assert -Wno-fatal -Wno-WIDTH -Wno-UNUSED -Wno-DECLF
 SEED  ?= 1
 CYC   ?= 6000
 
-.PHONY: sim regress mutants clean
+.PHONY: sim regress mutants check clean
 sim:
 	@mkdir -p build
 	$(VERILATOR) $(VFLAGS) -Mdir build/sim $(SRC) > build_sim.log 2>&1 || (tail -40 build_sim.log; false)
@@ -17,6 +17,9 @@ regress:                              ## N seeds on the clean RTL
 
 mutants:                              ## inject bugs, check each one is caught
 	python3 scripts/mutants.py
+
+check:                                ## gate: fail if any seed/mutant/coverage result regressed
+	python3 scripts/check_results.py
 
 clean:
 	rm -rf build build_*.log
